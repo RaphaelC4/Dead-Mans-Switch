@@ -88,7 +88,7 @@ lifecycle runs in milliseconds. No test sleeps.
 
 ## Status
 
-- [ ] M1 — lifecycle (L1–L7) + time (T1–T3)
+- [x] M1 — lifecycle (L1–L7) + time (T1–T3) ✅ *9/9 passing, `gno test`*
 - [ ] M2 — guardians (G*), owner (O*), heirs (H*), funds (F*), primitive (P*)
 - [ ] M3 — Render() dashboard
 - [ ] M4 — testnet deployment + recorded e2e
