@@ -29,7 +29,7 @@
 | G4 | guardian attempts `Withdraw` | rejected |
 | G5 | guardian attempts `SetHeirs` | rejected |
 | G6 | non-guardian attests | rejected |
-| G7 | owner revokes guardian after 1 attestation | quorum unmet, vault recoverable |
+| G7 | owner revokes a guardian while healthy | quorum recalculated (1 of 1 is a strict majority); set frozen once unhealthy |
 | G8 | owner veto during grace after quorum | vault returns to recoverable path |
 
 ## 3. Owner privileges (must pass)
