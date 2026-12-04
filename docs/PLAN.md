@@ -29,39 +29,64 @@ Liveness cannot be observed on-chain without an oracle, so liveness is *declared
 **Threat model in one line:** guardians can grief (force a grace period) but cannot
 steal; heirs cannot claim before expiry; the owner cannot be locked out while pinging.
 
-## 3. State machine
+## 2b. Creativity upgrades (locked Dec 4)
+
+The pitch: **"a liveness primitive for Gno, with powerless guardians and a
+visible aging state"** — not "a timeout contract with extra steps".
+
+1. **Liveness primitive.** Expose `CheckLiveness(addr) → bool` and aging state so
+   *other realms* can subscribe to a liveness signal (a lending realm halting when
+   its borrower goes dark, seats transferring, keys handing over). Feeds both the
+   creativity score and the retention judging ("has anything built on top of it?").
+2. **Urgency decay instead of a binary timeout.**
+   `GREEN` (pinged) → `AMBER` (one cycle missed, vault visibly aging, heirs notified)
+   → `RED` (grace open, guardians may attest, owner one-tx revive) → `CLAIMABLE`.
+   Rendered as a colored countdown on gnoweb.
+3. **Guardians that are legally powerless.** Guardians may only move the clock
+   *backward* (shorten to grace) — never shares, heirs, funds or claims. Even after
+   quorum the owner holds a veto window during grace. README documents this as an
+   `actor × action` allow/deny table.
+4. **Last words.** A farewell message written at creation, displayed when an heir
+   claims. Honest caveat in the threat model: Gno realm state is publicly queryable,
+   so the message is *revealed, not secret* — stated plainly, never sold as encryption.
+
+Cut first if the schedule slips: vault policy presets (5).
 
 ```
-            Ping()                      period elapsed
-  ACTIVE ──────────────► ACTIVE   ─────────────────────► GRACE
-     ▲                        ▲                          │
-     │ Revive()               │                          │ guardian quorum OR
-     │ (owner, anytime)       │                          │ grace period elapses
-     │                        │                          ▼
-     └────────────────────────┴────────────────── CLAIMABLE
-        Cancel+Withdraw (owner) ◄────────────────────────┤
-                                                        Claim() per heir
-                                                            │
-                                                            ▼
-                                                        CLOSED
+   PINGED (GREEN)          one cycle missed          grace opens / owner revives
+        │                       │                           │
+        │ no ping by deadline   │                           │ guardian quorum
+        ▼                       ▼                           ▼ (owner veto window)
+   AGING (AMBER) ─────────► GRACE (RED) ──────────► CLAIMABLE
+                                ▲                        │
+                                │ Revive() (owner)       │ per-heir Claim()
+        Cancel+Withdraw (owner) │                        ▼
+        ◄───────────────────────┴────────────────── CLOSED
 ```
 
-States: `Active` → `Grace` → `Claimable` → `Closed` (+ owner `Cancelled`).
+States: `Ping`ed → `Aging` → `Grace` → `Claimable` → `Closed` (+ owner `Cancelled`).
+
+The timeout engine: no `Ping()` by the deadline advances the state one rung each
+time. Guardians can *skip rungs* (Aging/Grace → fast-forward) but never change
+shares, heirs or balances. Owner can always fall back a rung via `Revive()`
+while not `Claimable`.
 
 ## 4. Repo layout
 
 ```
 dead-mans-switch/
 ├── gnomod.toml
-├── vault.gno          # state machine, ping / revive / cancel
+├── vault.gno          # state machine: ping / aging / grace / revive / cancel
+├── liveness.gno       # CheckLiveness() + aging query — the primitive other realms import
 ├── heirs.gno          # beneficiary registry + share math
-├── guardians.gno      # quorum attestation
-├── funds.gno          # deposits, withdrawals, claims (GNOT first)
-├── render.gno         # Render() → gnoweb dashboard
+├── guardians.gno      # quorum attestation (clock only, never funds)
+├── funds.gno          # GNOT + GRC20 custody, deposits, claims
+├── words.gno          # last-words message, revealed at claim
+├── render.gno         # Render() → gnoweb dashboard with aging countdown
 ├── vault_test.gno     # table tests: every transition + every rejection
 ├── docs/
 │   ├── PLAN.md        # this file
-│   └── THREAT-MODEL.md
+│   └── THREAT-MODEL.md  # actor × action allow/deny table
 ├── frontend/          # optional static UI (only after core is solid)
 ├── e2e/               # script that exercises a full lifecycle on testnet
 └── README.md          # submission README (scored 20%)
