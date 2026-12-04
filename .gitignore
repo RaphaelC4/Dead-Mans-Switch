@@ -1,0 +1,18 @@
+# Gno toolchain
+.gno/
+*.gno.db
+
+# gnodev
+node_modules/
+.gnodev/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.key
+*.pem

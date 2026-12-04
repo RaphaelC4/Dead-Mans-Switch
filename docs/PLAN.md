@@ -1,0 +1,96 @@
+# Dead Man's Switch — Build Plan
+
+**Hackathon:** Gnome Tavern Hackathon | Gno.land · deadline **2026-12-18 01:00 UTC**
+**Judging:** Technical quality 40% · User appeal 20% · Creativity 20% · Docs & demo 20%
+**Required:** testnet deployment link · public repo · genuine Gno realm · README · demo video
+
+## 1. The idea
+
+An inheritance vault on Gno.land. The owner creates a vault, deposits funds, and must
+periodically prove they are alive by checking in ("ping"). If the check-in window lapses,
+the vault opens and the registered heirs can claim their shares. The owner can always
+revive the vault or withdraw everything while alive and active.
+
+## 2. Core design — why heartbeat + guardians
+
+Liveness cannot be observed on-chain without an oracle, so liveness is *declared*:
+
+1. **Heartbeat (primary).** The owner pings every `checkInPeriod` (default 90 days).
+   No ping by the deadline → vault enters `Grace`.
+2. **Grace window (default 14 days).** Still recoverable: the owner revives with one tx.
+   This is the safety valve that makes the design defensible.
+3. **Guardian quorum (secondary).** N guardians (default 3, quorum 2) may *attest*
+   the owner's death during the grace window, which opens the vault immediately.
+   Guardians can never move funds — they only shorten the clock. The owner can
+   revoke guardians at any time while active.
+4. **Claim window (default 90 days).** Heirs claim their fixed shares; unclaimed
+   shares after the window return to... (design decision: see §5 open questions).
+
+**Threat model in one line:** guardians can grief (force a grace period) but cannot
+steal; heirs cannot claim before expiry; the owner cannot be locked out while pinging.
+
+## 3. State machine
+
+```
+            Ping()                      period elapsed
+  ACTIVE ──────────────► ACTIVE   ─────────────────────► GRACE
+     ▲                        ▲                          │
+     │ Revive()               │                          │ guardian quorum OR
+     │ (owner, anytime)       │                          │ grace period elapses
+     │                        │                          ▼
+     └────────────────────────┴────────────────── CLAIMABLE
+        Cancel+Withdraw (owner) ◄────────────────────────┤
+                                                        Claim() per heir
+                                                            │
+                                                            ▼
+                                                        CLOSED
+```
+
+States: `Active` → `Grace` → `Claimable` → `Closed` (+ owner `Cancelled`).
+
+## 4. Repo layout
+
+```
+dead-mans-switch/
+├── gnomod.toml
+├── vault.gno          # state machine, ping / revive / cancel
+├── heirs.gno          # beneficiary registry + share math
+├── guardians.gno      # quorum attestation
+├── funds.gno          # deposits, withdrawals, claims (GNOT first)
+├── render.gno         # Render() → gnoweb dashboard
+├── vault_test.gno     # table tests: every transition + every rejection
+├── docs/
+│   ├── PLAN.md        # this file
+│   └── THREAT-MODEL.md
+├── frontend/          # optional static UI (only after core is solid)
+├── e2e/               # script that exercises a full lifecycle on testnet
+└── README.md          # submission README (scored 20%)
+```
+
+## 5. Milestones (14 days: Dec 4 → Dec 18)
+
+| # | Days | Deliverable |
+|---|------|-------------|
+| M0 | Dec 4 | Go + gno toolchain installed, repo scaffolded, first commit |
+| M1 | Dec 5–6 | Core realm: vault lifecycle, ping/grace/claimable, unit tests green |
+| M2 | Dec 7–8 | Heirs + guardians + funds, full state-machine test matrix |
+| M3 | Dec 9–10 | `Render()` dashboard on gnoweb, local e2e via gnodev |
+| M4 | Dec 11–12 | **Testnet deployment**, faucet run, recorded e2e run |
+| M5 | Dec 13–14 | Polish, README + threat model, demo video shot |
+| M6 | Dec 15–16 | Buffer, submission written, submit (2 days early) |
+
+Custom static frontend is M5+ only if M1–M4 land on schedule.
+
+## 6. Scope decisions (made Dec 4)
+
+- **Vault holds GNOT + one GRC20.** Both assets per vault; GNOT is the primary rail,
+  one GRC20 (testnet USDG-style token) proves the vault is not GNOT-only.
+- **Guardians in v1.** Quorum attestation is the creativity differentiator —
+  guardians shorten the clock, never touch funds.
+- **Unclaimed shares extend.** A claim window that expires with unclaimed shares
+  re-opens (rolls forward) rather than forfeiting — no one loses an inheritance
+  to a missed deadline.
+- **Namespace:** `gno.land/r/dead-mans-switch/vault`
+- **Defaults:** 90d check-in / 14d grace / 90d claim window, overridable at creation
+  within hard bounds. Tests need injectable time (`TimeNow` indirection) so the
+  full lifecycle runs in seconds.
