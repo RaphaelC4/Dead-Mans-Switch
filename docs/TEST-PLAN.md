@@ -98,6 +98,7 @@ lifecycle runs in milliseconds. No test sleeps.
 | D2 | home page with a vault | pluralised count, state dot that changes 🟢→🟠→🔴 as the clock runs, link, balance, human countdown |
 | D3 | vault detail | clock, funds, guardians (quorum + attestation marks), heirs (shares, claimed marks), last words, liveness read-out |
 | D4 | unknown id / non-numeric path | clean "not found" / guide; `Render` writes no state |
+| D5 | vault with no guardians | no quorum over zero ("1 of 0" is a majority of nothing); says the vault runs on the timeout alone |
 
 ## Status
 
@@ -107,6 +108,7 @@ lifecycle runs in milliseconds. No test sleeps.
       refund (L10), rolling window (L11), withdrawal rules (O1, O2, G4),
       liveness (P1–P4) ✅ *13 tests*
 - [x] M2c — GRC20 rail (F2, F4, F7–F10, H7) ✅ *5 tests*
-- [x] M3 — Render() dashboard (D1–D4) ✅ *4 tests — **42/42 green overall***
-- [ ] M4 — testnet deployment + recorded e2e
+- [x] M3 — Render() dashboard (D1–D5) ✅ *5 tests — **43/43 green overall***
+- [x] M4 — testnet deployment + recorded e2e ✅ *recorded in [`E2E.md`](E2E.md),
+      live at [`gno.land/r/nym-deadswitch001/vault`](https://latest.testnets.gno.land/r/nym-deadswitch001/vault)*
 - [ ] M5 — README, demo video

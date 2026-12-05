@@ -74,21 +74,23 @@ while not `Claimable`.
 ## 4. Repo layout
 
 ```
-dead-mans-switch/
+hackathon-2026/
 ├── gnomod.toml
-├── vault.gno          # state machine: ping / aging / grace / revive / cancel
-├── liveness.gno       # CheckLiveness() + aging query — the primitive other realms import
+├── vault.gno          # state machine: ping / aging / grace / claimable / cancel
+│                      #   + last words, derived deadlines, liveness query
 ├── heirs.gno          # beneficiary registry + share math
 ├── guardians.gno      # quorum attestation (clock only, never funds)
-├── funds.gno          # GNOT + GRC20 custody, deposits, claims
-├── words.gno          # last-words message, revealed at claim
-├── render.gno         # Render() → gnoweb dashboard with aging countdown
-├── vault_test.gno     # table tests: every transition + every rejection
+├── funds.gno          # GNOT custody, deposits, claims, rolling claim window
+├── tokens.gno         # GRC20 rail — one pot per registered token
+├── render.gno         # Render() → gnoweb dashboard: tally, countdown, timeline
+├── *_test.gno         # 43 tests: every transition + every rejection + the page
 ├── docs/
-│   ├── PLAN.md        # this file
-│   └── THREAT-MODEL.md  # actor × action allow/deny table
+│   ├── PLAN.md          # this file
+│   ├── TEST-PLAN.md     # every threat-model row mapped to a test
+│   ├── THREAT-MODEL.md  # actor × action allow/deny table
+│   ├── E2E.md           # recorded testnet run, tx by tx
+│   └── TOOLCHAIN.md     # Windows + onyx-1 command reference
 ├── frontend/          # optional static UI (only after core is solid)
-├── e2e/               # script that exercises a full lifecycle on testnet
 └── README.md          # submission README (scored 20%)
 ```
 
@@ -96,11 +98,11 @@ dead-mans-switch/
 
 | # | Days | Deliverable |
 |---|------|-------------|
-| M0 | Dec 4 | Go + gno toolchain installed, repo scaffolded, first commit |
-| M1 | Dec 5–6 | Core realm: vault lifecycle, ping/grace/claimable, unit tests green |
-| M2 | Dec 7–8 | Heirs + guardians + funds, full state-machine test matrix |
-| M3 | Dec 9–10 | `Render()` dashboard on gnoweb, local e2e via gnodev |
-| M4 | Dec 11–12 | **Testnet deployment**, faucet run, recorded e2e run |
+| M0 | Dec 4 | Go + gno toolchain installed, repo scaffolded, first commit ✅ |
+| M1 | Dec 5–6 | Core realm: vault lifecycle, ping/grace/claimable, unit tests green ✅ |
+| M2 | Dec 7–8 | Heirs + guardians + funds, full state-machine test matrix ✅ |
+| M3 | Dec 9–10 | `Render()` dashboard on gnoweb, local e2e via gnodev ✅ |
+| M4 | Dec 11–12 | **Testnet deployment**, faucet run, recorded e2e run ✅ *live at `gno.land/r/nym-deadswitch001/vault`, record in `docs/E2E.md`* |
 | M5 | Dec 13–14 | Polish, README + threat model, demo video shot |
 | M6 | Dec 15–16 | Buffer, submission written, submit (2 days early) |
 
