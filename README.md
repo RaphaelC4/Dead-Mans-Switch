@@ -17,6 +17,19 @@
 [Demo shot list](docs/DEMO.md) · [Narration](docs/NARRATION.md) ·
 [Toolchain notes](docs/TOOLCHAIN.md)
 
+## The problem
+
+Self-custody solved "not your keys, not your coins" — and created
+**"not your keys, not your inheritance."** When the only person with the keys
+dies or disappears, heirs have nothing: no key, no on-chain way in, no company
+to call. Existing fixes all fail — custodial wills hand your keys to a third
+party, written seed instructions leak and go stale, and DIY dead-man
+contracts are silent binary timeouts that punish one missed deadline
+forever.
+
+Dead Man's Switch makes the owner's **absence** the trigger — enforced by the
+chain, not by a company.
+
 ## What it does
 
 Most crypto inheritance solutions are a spreadsheet and a prayer. Dead Man's Switch

@@ -12,29 +12,59 @@ An inheritance vault on Gno.land that must be kept alive: miss your check-in and
 
 ## Longer description (README / detail field)
 
-```
-Dead Man's Switch is an inheritance vault whose clock you can see.
+### The problem
 
-You create a vault, name your heirs and their shares, and deposit GNOT plus
-any registered GRC20 (one pot per token, all rails paid in a single claim).
-You then have to check in every 90 days. Miss it and the vault ages in public
-through four tiers — ping, aging, grace, claimable — each with a date and a
-countdown rendered on-chain on gnoweb. Ping again at any point before
-claimable and the vault revives in one transaction.
+Self-custody solved "not your keys, not your coins" — and created
+"not your keys, not your inheritance." The person holding life-changing money
+in a wallet only they can access can die, disappear, or lose capacity at any
+moment, and everyone downstream is helpless: heirs have no key, no on-chain
+way in, and no company to call. Existing fixes all fail somehow — custodial
+wills hand a third party your keys, written seed instructions leak and go
+stale, and DIY dead-man contracts are silent binary timeouts: one missed
+deadline and everything is gone, with no visibility and no revocation.
 
-Guardians are deliberately powerless: a quorum can only attest and shorten
-the clock, never move a coin, and the owner keeps a veto window. Shares that
-go unclaimed re-open the window instead of forfeiting — nobody loses an
-inheritance to a missed deadline.
+Dead Man's Switch makes the owner's *absence* the trigger — enforced by the
+chain, not by a company.
 
-The realm exposes a liveness primitive (CheckLiveness, VaultStatus, Urgency)
-that other realms can import — a lending realm halting when its borrower goes
-dark, seats transferring, keys handing over.
+### How it works (the approach, concisely)
 
-Live: https://latest.testnets.gno.land/r/nym-deadswitch001/vault
+One realm, one visible clock. You create a vault, name your heirs and their
+shares, and fund it with GNOT plus any registered GRC20 (one isolated pot per
+token). From then on you check in — a heartbeat transaction every 90 days.
+Miss it and the vault ages in public through four tiers the chain committed
+to at creation — 🟢 ping → 🟠 aging → 🔴 grace → 💀 claimable — each with a
+date and a countdown rendered on-chain. Ping at any point and the vault
+revives in one transaction. When the window opens, heirs claim their fixed
+share in one transaction, every token rail at once.
+
+Two properties are structural, not policy: **guardians can attest your
+absence and shorten the clock, but can never move a coin** (the owner keeps a
+veto window first), and **unclaimed shares re-open the window instead of
+forfeiting** — nobody loses an inheritance to a missed deadline. There is no
+server and no admin panel: the dashboard is rendered by the realm itself,
+and every state can be queried straight from the chain.
+
+### Key features — what users can do
+
+- **Create a vault** with their own check-in, aging, grace, and claim windows
+- **Name heirs** with fixed percentage shares (basis points, enforced at claim)
+- **Fund it** with GNOT and any on-chain-registered GRC20 — one isolated pot
+  per token, conservation checked per rail
+- **Ping / revive** from any pre-terminal state in a single transaction
+- **Cancel and withdraw everything** while alive — no lock-in, ever
+- **Watch a public dashboard**: state dot, human countdowns, the full deadline
+  timeline, guardian attestations, heir shares — all rendered on-chain
+- **Guardians attest by quorum**: power over the clock, zero over the money
+- **Heirs claim once**: all tokens, one transaction — late is fine
+- **Builders import the liveness primitive** (`CheckLiveness`, `VaultStatus`,
+  `Urgency`): lending that halts when a borrower goes dark, seats and keys
+  that transfer on their own — one function call
+- **Anyone can verify without a frontend**: ask the chain directly via
+  `vm/qeval` — no server, no account system, nothing to hack
+
 Tests: 43/43 green, every transition and every rejection. The whole lifecycle
-runs under an injected clock because real chains age at 1x.
-```
+runs under an injected clock because real chains age at 1x — and the video
+says that out loud instead of faking a state.
 
 ## Links
 
@@ -42,7 +72,7 @@ runs under an injected clock because real chains age at 1x.
 |---|---|
 | Deployment link | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault` |
 | Demo vault | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1` |
-| Repository | `https://github.com/RaphaelC4/Dead-Mans-Switch` (public, 24 commits) |
+| Repository | `https://github.com/RaphaelC4/Dead-Mans-Switch` (public, 25 commits) |
 | Demo video | `https://youtu.be/27-fGSGdQ_Y` (3:09, uploaded 2026-12-05; English subtitles burned in + attached CC) |
 
 ## How this maps to the judging criteria
