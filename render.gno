@@ -138,6 +138,12 @@ func renderVault(rawID string) string {
 			deadlineName(st), human(dl.Sub(now))))
 		lines = append(lines, "- **At:** "+stamp(dl))
 	}
+
+	lines = append(lines, "", "## Timeline")
+	for _, row := range v.timeline(now) {
+		lines = append(lines, row)
+	}
+
 	if v.words != "" {
 		lines = append(lines, "", "## Last words", "", "> "+v.words)
 	}
@@ -293,6 +299,44 @@ func (v *Vault) deadlineFor(now time.Time) (time.Time, bool) {
 		return v.ClaimExpiry(now), true
 	}
 	return time.Time{}, false
+}
+
+// timeline lists the state changes still ahead of a vault, one row per tier
+// with its date and its countdown. This is the honest version of an alarm:
+// nothing is predicted, every row is a deadline the state machine has already
+// committed to, and a settled vault reports that instead of showing times
+// that have stopped mattering.
+func (v *Vault) timeline(now time.Time) []string {
+	switch v.Status(now) {
+	case StateClosed:
+		return []string{"- the switch has fired — every share has been paid out"}
+	case StateCancelled:
+		return []string{"- the vault was cancelled by its owner — no deadlines remain"}
+	}
+	steps := []struct {
+		at    time.Time
+		label string
+		dot   string
+	}{
+		{v.agingDeadline(), "aging begins", "🟠"},
+		{v.graceDeadline(), "grace begins", "🔴"},
+		{v.claimableAt(), "claimable", "💀"},
+	}
+	rows := []string{}
+	for _, s := range steps {
+		if s.at.After(now) {
+			rows = append(rows, ufmt.Sprintf("- %s **%s** %s — in %s",
+				s.dot, s.label, stamp(s.at), human(s.at.Sub(now))))
+		}
+	}
+	if v.Status(now) == StateClaimable {
+		exp := v.ClaimExpiry(now)
+		rows = append(rows, ufmt.Sprintf("- 💀 **claim window re-opens** %s — in %s",
+			stamp(exp), human(exp.Sub(now))))
+	}
+	// A non-terminal vault always has something here: either a deadline
+	// still ahead, or — when it is already claimable — the rolling window.
+	return rows
 }
 
 func deadlineName(st State) string {

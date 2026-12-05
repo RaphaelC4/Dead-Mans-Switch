@@ -75,6 +75,9 @@ func TestRenderVaultDetailShowsTheWholePicture(cur realm, t *testing.T) {
 	out := Render(strconv.Itoa(id))
 	shows(t, out, "# Vault "+strconv.Itoa(id), "the title")
 	shows(t, out, "## Clock", "the clock section")
+	shows(t, out, "## Timeline", "the timeline section")
+	shows(t, out, "aging begins", "the first tier still ahead of the vault")
+	shows(t, out, "grace begins", "the second tier still ahead")
 	shows(t, out, "## Funds", "the funds section")
 	shows(t, out, "## Guardians", "the guardians section")
 	shows(t, out, "## Heirs", "the heirs section")
@@ -86,6 +89,12 @@ func TestRenderVaultDetailShowsTheWholePicture(cur realm, t *testing.T) {
 	shows(t, out, "40.00" + "%", "heir two's share")
 	shows(t, out, "tell them I loved them", "the owner's last words")
 	shows(t, out, "no GRC20 deposits", "an honest note about the token rail")
+
+	// Once settled the timeline stops predicting and says why.
+	testing.SetRealm(testing.NewUserRealm(owner))
+	Cancel(cross(cur), id)
+	out = Render(strconv.Itoa(id))
+	shows(t, out, "cancelled by its owner", "an honest settled timeline")
 }
 
 func TestRenderHandlesUnknownIdsAndPaths(cur realm, t *testing.T) {
