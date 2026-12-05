@@ -106,6 +106,22 @@ func TestRenderVaultDetailShowsTheWholePicture(cur realm, t *testing.T) {
 	shows(t, out, "cancelled by its owner", "an honest settled timeline")
 }
 
+func TestRenderNeverClaimsAQuorumOfNothing(cur realm, t *testing.T) {
+	defer resetState()
+
+	owner := testutils.TestAddress("rowner3")
+	testing.SetRealm(testing.NewUserRealm(owner))
+	id := CreateDefaultVault(cross(cur), "nobody watching")
+
+	out := Render(strconv.Itoa(id))
+	shows(t, out, "- none registered — the vault runs on the timeout alone",
+		"an honest guardianless vault")
+	// Quorum is size/2+1, so a guardianless vault used to advertise
+	// "1 of 0" — a strict majority of nothing.
+	uassert.False(t, strings.Contains(out, "of 0"),
+		"the dashboard must not print a quorum over zero guardians")
+}
+
 func TestRenderHandlesUnknownIdsAndPaths(cur realm, t *testing.T) {
 	defer resetState()
 

@@ -165,12 +165,16 @@ func renderVault(rawID string) string {
 	}
 
 	lines = append(lines, "", "## Guardians")
-	lines = append(lines, ufmt.Sprintf(
-		"Quorum is a strict majority: **%d of %d**. Guardians move the clock, never the money.",
-		v.Quorum(), v.guardians.Size()))
+	// Quorum is size/2+1, which would read "1 of 0" on a guardianless
+	// vault: a majority of nothing is not a quorum worth printing.
 	if v.guardians.Size() == 0 {
-		lines = append(lines, "- none registered — the vault runs on the timeout alone")
+		lines = append(lines,
+			"Guardians move the clock, never the money.",
+			"- none registered — the vault runs on the timeout alone")
 	} else {
+		lines = append(lines, ufmt.Sprintf(
+			"Quorum is a strict majority: **%d of %d**. Guardians move the clock, never the money.",
+			v.Quorum(), v.guardians.Size()))
 		v.guardians.Iterate("", "", func(_ string, val any) bool {
 			g := val.(*Guardian)
 			mark := "pending"
