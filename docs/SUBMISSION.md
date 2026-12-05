@@ -73,8 +73,10 @@ runs under an injected clock because real chains age at 1x.
       16 commits, but is not pushed yet; awaiting explicit go-ahead
       (per working agreement: no `git remote`, no push, no GitHub repo
       until told)
-- [ ] **Demo video** recorded per `docs/DEMO.md`, uploaded (unlisted OK),
-      link pasted here and into the form
+- [x] **Demo video** recorded: `docs/media/deadmanswitch-demo.mp4`
+      (3:09, 1080p, narrated, 7 scenes, every on-chain claim real)
+- [ ] **Video uploaded** (unlisted OK) — paste the link here and into the
+      form; the repo file above is the master copy
 - [ ] Name check: no "Gno" prefix ✓ · no official-connection branding ✓
 - [ ] Final read-through of README as it will appear on GitHub (mermaid
       diagram renders, all doc links resolve)

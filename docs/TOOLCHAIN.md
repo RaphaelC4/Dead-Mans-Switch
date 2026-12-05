@@ -94,6 +94,12 @@ token, which is the authoritative answer to "what can a demo use?".
 | an assertion message prints `…%!(NOVERB)` | `uassert` formats its message strings | never let a literal `%` reach a message — assert on `what`, or concatenate `"60" + "0%"` |
 | `uassert.Equal` refuses to compare | it can't compare `time.Duration` | compare `int64(d)` |
 | PowerShell reports the wrong exit code for `gno test` | `2>&1` alone fakes exit 1 | `$out = gno test . 2>&1 \| Out-String; $LASTEXITCODE` |
+| `VM panic: one live vault per owner` on a second `CreateDefaultVault` | realm rule: exactly one *live* vault per owner (deliberate) | build the next demo vault with a fresh key (`dmsowner2` for vault #3) |
+| `flag provided but not defined: -send` on `maketx bank send` | this gnokey has **no `bank` level** under `maketx` | `gnokey maketx send -send <amt> -to <addr> … <fromkey>` |
+| `flag provided but not defined: -showaddr` | `gnokey show` has no `-showaddr` flag | parse `gnokey list` (`… addr: g1…`) or the `add` output |
+| `insufficient account funds; 28931400ugnot < 40000000ugnot` | `test1` holds only ~29 GNOT after the 120 GNOT deployer seed | fund from `dmsdemo` (53.8) or another treasury key |
+| `Join-Path : A drive with the name 'gnokey ' does not exist` | PowerShell variables are **case-insensitive** — a local `$out` shadows script-scope `$OUT` | distinct names (`$res`, `$script:OutDir`) |
+| PS 5.1 reads a no-BOM UTF-8 `.ps1` as ANSI: smart quotes/`·` garble into parse errors | no BOM on written files | keep `.ps1` files pure ASCII |
 
 ## Deploying to onyx-1 (the current testnet)
 

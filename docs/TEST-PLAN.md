@@ -111,4 +111,4 @@ lifecycle runs in milliseconds. No test sleeps.
 - [x] M3 — Render() dashboard (D1–D5) ✅ *5 tests — **43/43 green overall***
 - [x] M4 — testnet deployment + recorded e2e ✅ *recorded in [`E2E.md`](E2E.md),
       live at [`gno.land/r/nym-deadswitch001/vault`](https://latest.testnets.gno.land/r/nym-deadswitch001/vault)*
-- [ ] M5 — README, demo video
+- [x] M5 - README, demo video — recorded 2026-12-05, `docs/media/deadmanswitch-demo.mp4` (3:09, narrated, 7 scenes; text in `docs/NARRATION.md`)

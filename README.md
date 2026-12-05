@@ -10,6 +10,7 @@
 
 [Build plan](docs/PLAN.md) · [Test plan](docs/TEST-PLAN.md) ·
 [Threat model](docs/THREAT-MODEL.md) · [Recorded e2e](docs/E2E.md) ·
+[Demo video](docs/media/deadmanswitch-demo.mp4) (3:09) ·
 [Demo shot list](docs/DEMO.md) · [Toolchain notes](docs/TOOLCHAIN.md)
 
 ## What it does

@@ -1,5 +1,10 @@
 # Demo video — shot list (M5)
 
+> **Status: RECORDED 2026-12-05.** Final cut: `docs/media/deadmanswitch-demo.mp4`
+> — 3:09, 1080p30, 7 scenes, narrated. The shot list below is what was shot;
+> `docs/NARRATION.md` is the spoken text, frame for frame. What follows is also
+> the recipe for a re-shoot.
+
 **Target length:** 3½–4½ minutes. **Audience:** judges scoring Technical 40% ·
 User appeal 20% · Creativity 20% · Docs & demo 20%. Every scene should be
 traceable to one of those four.
@@ -19,12 +24,14 @@ the voice-over — it reads as rigor, not as a gap.
 - [ ] Both pages load (retry if DNS flakes — it does):
   - `https://latest.testnets.gno.land/r/nym-deadswitch001/vault`
   - `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1`
-- [ ] Keys present in keybase: `dmsdeploy` (owner, signs the demo txs),
-  `dmsdemo` (a funded account that is *not* the owner — the rejection shot).
-  Passphrase `pass`.
-- [ ] Balance check: `dmsdeploy` should hold **≥ 50 GNOT** (a vault creation +
-  deposit + ping ≈ 35–40 GNOT in fees+storage). If low, top up 50 GNOT from
-  `test1` first — same funding hop already approved.
+- [ ] Keys present in keybase: `dmsowner2` (`g170g4rsmaggeeqgqyrjvug5j3vv4er6p2k3steh`
+  — built vault #3 on camera, **must not already own a live vault**, see the
+  rule below), `dmsdemo` (funded, *not* the owner of vault #1 — the rejection
+  shot). Passphrase `pass`.
+- [ ] Balance check: `dmsowner2` should hold **≥ 30 GNOT** (a vault creation +
+  2 heirs + deposit + ping ≈ 26 GNOT). If low, fund it from `dmsdemo`
+  (`gnokey maketx send -send 35000000ugnot -to <addr> … dmsdemo`).
+  Note `test1` only holds ~29 GNOT since the deployer was seeded with 120.
 - [ ] Windows: browser at **150% zoom**, clean profile (no personal tabs),
   terminal with large font on dark background. **Never show seed phrases or
   passphrases on camera.**
@@ -62,29 +69,36 @@ Title card / first frame: **Dead Man's Switch** + the two live links.
 
 ## Scene 3 — Build a vault live, on chain (1:15–2:45)
 
+> **The rule that shapes this scene:** the realm allows **one live vault per
+> owner** (it fired on camera first, as `one live vault per owner` — see
+> `docs/TOOLCHAIN.md`). So the builder key must not own a vault yet. The shoot
+> used `dmsowner2`, fresh, funded 35 GNOT from `dmsdemo`, and the vault it
+> built is **#3**.
+
 Terminal, real txs on onyx-1, each one's `OK! / HEIGHT` kept in frame, then
 Alt-Tab to refresh the dashboard:
 
 ```sh
 # 1. create — the last words are written at creation
 gnokey maketx call -pkgpath gno.land/r/nym-deadswitch001/vault \
-  -func CreateDefaultVault -args "Ship it. All of it. To all of them." \
+  -func CreateDefaultVault \
+  -args "Everything I have is yours now. Take care of each other." \
   -chainid onyx-1 -remote https://rpc.latest.testnets.gno.land \
-  -gas-wanted 100000000 -gas-fee 5000000ugnot -insecure-password-stdin dmsdeploy
+  -gas-wanted 100000000 -gas-fee 5000000ugnot -insecure-password-stdin dmsowner2
 
 # 2. name the heirs (basis points, must sum ≤ 100%)
-gnokey maketx call … -func AddHeir -args 2 -args g1d8u8jz…646xnh -args 6000 …
-gnokey maketx call … -func AddHeir -args 2 -args g16pyx20…6vxww -args 4000 …
+gnokey maketx call … -func AddHeir -args 3 -args g1d8u8jz…646xnh -args 6000 …
+gnokey maketx call … -func AddHeir -args 3 -args g16pyx20…6vxww -args 4000 …
 
 # 3. fund it (GNOT rail)
-gnokey maketx call … -func Deposit -args 2 -send 5000000ugnot …
+gnokey maketx call … -func Deposit -args 3 -send 5000000ugnot …
 
 # 4. the heartbeat
-gnokey maketx call … -func Ping -args 2 …
+gnokey maketx call … -func Ping -args 3 …
 ```
 
-After each: refresh home → the tally and the new `#2` row appear. End on
-**`2 vaults`**.
+After each: refresh home → the tally and the new `#3` row appear. End on
+**`3 vaults`** (as recorded: heights 1646872–1646876).
 
 *(Full working invocations, including DNS retry loops, are in
 `docs/E2E.md` §Sequence — copy from there while recording.)*
