@@ -42,7 +42,7 @@ runs under an injected clock because real chains age at 1x.
 |---|---|
 | Deployment link | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault` |
 | Demo vault | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1` |
-| Repository | *(fill after the GitHub push — see checklist)* |
+| Repository | `https://github.com/RaphaelC4/Dead-Mans-Switch` (public, 24 commits) |
 | Demo video | `https://youtu.be/27-fGSGdQ_Y` (3:09, uploaded 2026-12-05; English subtitles burned in + attached CC) |
 
 ## How this maps to the judging criteria
@@ -69,10 +69,9 @@ runs under an injected clock because real chains age at 1x.
 - [x] Genuine Gno component (realm, 6 source files + 6 test files)
 - [x] README explains what it does and how to use it
 - [x] Short description written (above)
-- [ ] **Public repository** — repo exists locally with clean history,
-      but is not pushed yet; awaiting explicit go-ahead
-      (per working agreement: no `git remote`, no push, no GitHub repo
-      until told)
+- [x] **Public repository** — `https://github.com/RaphaelC4/Dead-Mans-Switch`
+      pushed 2026-12-05 (default branch `master`, public, every commit
+      pushed, remote HEAD verified identical to local HEAD)
 - [x] **Demo video** recorded: `docs/media/deadmanswitch-demo.mp4`
       (3:09, 1080p, narrated, 7 scenes, every on-chain claim real)
       — **subtitles burned into every frame** (always visible, opaque
