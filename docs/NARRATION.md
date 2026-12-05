@@ -13,6 +13,11 @@ review. So every scene follows three rules:
 
 Target length: **3½–4 minutes**.
 
+> **Subtitles:** this text is also the subtitle source. `docs/media/deadmanswitch-demo.srt`
+> (and `.vtt`) hold 40 English cues — one per sentence — timed against the real
+> narration pauses (silence detection on the scene WAVs), and the mp4 carries the
+> same track embedded as `mov_text`. Reattach the `.srt` when uploading.
+
 ---
 
 ## Scene 1 — Hook (0:00–0:12)

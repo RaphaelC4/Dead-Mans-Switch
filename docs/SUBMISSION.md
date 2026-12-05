@@ -75,6 +75,10 @@ runs under an injected clock because real chains age at 1x.
       until told)
 - [x] **Demo video** recorded: `docs/media/deadmanswitch-demo.mp4`
       (3:09, 1080p, narrated, 7 scenes, every on-chain claim real)
+      — **subtitles:** English caption track embedded in the mp4 plus
+      sidecar `deadmanswitch-demo.srt` / `.vtt` (40 cues, timed from the
+      real narration pauses via silence detection; reattach the SRT when
+      uploading so the platform's CC matches)
 - [ ] **Video uploaded** (unlisted OK) — paste the link here and into the
       form; the repo file above is the master copy
 - [x] Name check: no "Gno" prefix ✓ · no official-connection branding ✓

@@ -1,0 +1,162 @@
+﻿WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.384
+This is an inheritance vault on Gno dot land.
+
+2
+00:00:03.504 --> 00:00:07.698
+Check in every ninety days, and your money stays yours.
+
+3
+00:00:07.818 --> 00:00:11.857
+Stop checking in, and it goes to the people you chose.
+
+4
+00:00:11.977 --> 00:00:15.727
+Enforced by the chain, not by a company.
+
+5
+00:00:17.047 --> 00:00:21.193
+This is the vault's home page, rendered by the blockchain itself.
+
+6
+00:00:21.313 --> 00:00:26.425
+There is no server, no account system, no admin panel to hack.
+
+7
+00:00:26.545 --> 00:00:33.229
+Every vault in one list, with a color for how it is doing, and a countdown to its next deadline.
+
+8
+00:00:33.349 --> 00:00:37.589
+Open one, and you see the whole situation at a glance.
+
+9
+00:00:37.709 --> 00:00:45.709
+When the owner last checked in, what is inside, who inherits what, and the three dates ahead: aging, grace, claimable.
+
+10
+00:00:47.148 --> 00:00:49.371
+Those dates are not a guess.
+
+11
+00:00:49.491 --> 00:00:53.154
+The chain already committed to them when the vault was created.
+
+12
+00:00:53.274 --> 00:01:00.765
+And guardians: they can help close the clock early if the owner disappears, and they cannot move a single coin.
+
+13
+00:01:02.085 --> 00:01:05.618
+Let us build one, live, on the testnet.
+
+14
+00:01:05.738 --> 00:01:12.250
+First, the last words, written into the vault at creation, and never editable later.
+
+15
+00:01:12.370 --> 00:01:14.767
+Then the two heirs and their shares.
+
+16
+00:01:14.887 --> 00:01:17.745
+Then money: five GNOT.
+
+17
+00:01:17.865 --> 00:01:20.435
+Then the check-in that starts the clock.
+
+18
+00:01:20.555 --> 00:01:25.101
+Every step is a signed transaction, confirmed by the network.
+
+19
+00:01:25.221 --> 00:01:28.570
+Refresh the page, and the new vault is there.
+
+20
+00:01:28.690 --> 00:01:36.005
+State, deadline, balance, all computed on chain, from those transactions alone.
+
+21
+00:01:37.325 --> 00:01:42.356
+Now watch what happens when an account that is not the owner tries to check in on their behalf.
+
+22
+00:01:42.476 --> 00:01:45.388
+Rejected, by the chain itself.
+
+23
+00:01:45.508 --> 00:01:47.932
+This is not a permissions screen.
+
+24
+00:01:48.052 --> 00:01:53.822
+The node refuses the transaction, and it says why: only the vault owner.
+
+25
+00:01:55.142 --> 00:01:59.629
+We can also ask the chain directly, with no web page involved.
+
+26
+00:01:59.749 --> 00:02:01.625
+Is this owner alive? True.
+
+27
+00:02:01.745 --> 00:02:04.966
+How much is in the vault? Twenty GNOT.
+
+28
+00:02:05.086 --> 00:02:10.180
+That is the piece other projects can import.
+
+29
+00:02:10.300 --> 00:02:13.419
+Lending that stops when a borrower goes dark.
+
+30
+00:02:13.539 --> 00:02:16.566
+Seats and keys that transfer on their own.
+
+31
+00:02:16.686 --> 00:02:18.888
+One function call.
+
+32
+00:02:20.208 --> 00:02:27.759
+A real chain ages one day per day, so I cannot show you ninety days in a four minute video, and I will not fake a state.
+
+33
+00:02:27.879 --> 00:02:30.789
+What I can show you is the full test suite.
+
+34
+00:02:30.909 --> 00:02:38.909
+It runs the entire life cycle: check in, aging, grace, claimable, closed, under an injected clock.
+
+35
+00:02:39.988 --> 00:02:47.825
+Plus every refusal: wrong signer, too early, guardians cannot take money, late heirs never forfeit.
+
+36
+00:02:47.945 --> 00:02:51.418
+Forty three tests, all green.
+
+37
+00:02:52.738 --> 00:02:54.155
+Dead Man's Switch.
+
+38
+00:02:54.275 --> 00:03:01.240
+Your money waits for you, and if you disappear, it waits for your heirs, on a clock everyone can see.
+
+39
+00:03:01.360 --> 00:03:05.335
+Live on the Gno testnet, forty three tests green.
+
+40
+00:03:05.455 --> 00:03:08.220
+The code is the documentation.
+
