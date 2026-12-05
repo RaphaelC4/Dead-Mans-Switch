@@ -15,8 +15,10 @@ Target length: **3½–4 minutes**.
 
 > **Subtitles:** this text is also the subtitle source. `docs/media/deadmanswitch-demo.srt`
 > (and `.vtt`) hold 40 English cues — one per sentence — timed against the real
-> narration pauses (silence detection on the scene WAVs), and the mp4 carries the
-> same track embedded as `mov_text`. Reattach the `.srt` when uploading.
+> narration pauses (silence detection on the scene WAVs), and the same cues are
+> **burned into the mp4** (Segoe UI white on an opaque `#0d1117` box, bottom
+> center), so they show on any player. Reattach the `.srt` on upload for
+> toggleable CC.
 
 ---
 

@@ -1,7 +1,8 @@
 # Demo video — shot list (M5)
 
 > **Status: RECORDED 2026-12-05.** Final cut: `docs/media/deadmanswitch-demo.mp4`
-> — 3:09, 1080p30, 7 scenes, narrated. The shot list below is what was shot;
+> — 3:09, 1080p30, 7 scenes, narrated, **subtitles burned in** (40 cues; the
+> `.srt`/`.vtt` sit beside it). The shot list below is what was shot;
 > `docs/NARRATION.md` is the spoken text, frame for frame. What follows is also
 > the recipe for a re-shoot.
 
