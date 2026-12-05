@@ -62,7 +62,8 @@ func Withdraw(cur realm, id int, amount int64) {
 	sendCoins(cur, v.owner, amount)
 }
 
-// Claim pays the caller their registered share. Callable only once the vault
+// Claim pays the caller their registered share of everything the vault
+// holds — GNOT and every GRC20 pot, in one call. Callable only once the vault
 // is claimable, only by a registered heir, and only once per heir.
 func Claim(cur realm, id int) {
 	v := mustVault(id)
@@ -95,6 +96,10 @@ func Claim(cur realm, id int) {
 	if payout > 0 {
 		sendCoins(cur, caller, payout)
 	}
+
+	// Every registered GRC20 pot pays out of its own balance, against its
+	// own snapshot. A GNOT payout cannot reach a token pot and vice versa.
+	v.payTokenShares(cur, caller, h.share)
 
 	// Every registered share taken: the vault is finished, and whatever dust
 	// floor-division left belongs to the owner.

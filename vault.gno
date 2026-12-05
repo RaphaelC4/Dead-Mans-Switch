@@ -122,6 +122,11 @@ type Vault struct {
 	gnot          int64
 	gnotBase      int64
 	claimedShares int64
+
+	// GRC20 pots, keyed by the registry's realm.symbol key. tokenKeys keeps
+	// registration order so payout iteration is deterministic.
+	tokens    avl.Tree
+	tokenKeys []string
 }
 
 // --- derived time (the switch itself) ---
@@ -265,6 +270,7 @@ func Cancel(cur realm, id int) {
 	require(v.Status(now) == StatePing, "only a healthy vault can be cancelled")
 	v.cancelledAt = now
 	v.refund(cur)
+	v.refundTokens(cur)
 }
 
 // --- queries (also the liveness primitive other realms can consume) ---

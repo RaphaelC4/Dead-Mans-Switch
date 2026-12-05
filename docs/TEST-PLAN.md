@@ -53,22 +53,22 @@
 | H4 | stranger claims | rejected |
 | H5 | share sum > 100% at registration | vault creation rejected |
 | H6 | duplicate heir registration | rejected |
-| H7 | claim in wrong asset (GNOT vs GRC20) | only own asset, own share |
+| H7 | claim in wrong asset (GNOT vs GRC20) | `Claim` pays **every** rail in one call; each rail pays out of its own pot against its own snapshot — never out of the other |
 
 ## 5. Funds custody (must pass)
 
 | # | Test | Expect |
 |---|---|---|
 | F1 | deposit GNOT | balance tracked, state unchanged |
-| F2 | deposit GRC20 | balance tracked separately |
+| F2 | deposit GRC20 | balance tracked separately, one pot per registered token |
 | F3 | claim pays exactly share × balance | conservation: `sum(claims) + remainder == deposits` |
-| F4 | GNOT claim never touches GRC20 pot | isolation |
+| F4 | GNOT claim never touches GRC20 pot | isolation, per-rail conservation |
 | F5 | claim with empty vault | **pays 0 and settles** — no underflow, no panic, share still consumed |
 | F6 | deposit during `Claimable` | rejected (no mid-claim dilution) |
-
-> **F2, F4 and H7** (the GRC20 rail) are tracked separately under M2c. The
-> vault's GNOT rail is complete; the token rail shares every rule above and
-> adds a per-token balance isolation check.
+| F7 | deposit GRC20 without an allowance | rejected by the registry, nothing booked |
+| F8 | deposit an unregistered token key | rejected before any state change |
+| F9 | owner withdraws GRC20 | same owner rules as GNOT — healthy only |
+| F10 | `Cancel` refunds GNOT **and** every token pot | both rails emptied to the owner |
 
 ## 6. Liveness primitive (must pass)
 
@@ -96,8 +96,8 @@ lifecycle runs in milliseconds. No test sleeps.
 - [x] M2a — guardians (G1–G8), owner (O3–O6), heir registration (H5, H6) ✅ *11 tests*
 - [x] M2b — funds custody (F1, F3, F5, F6), claims (H1–H4, L8, L9), cancel
       refund (L10), rolling window (L11), withdrawal rules (O1, O2, G4),
-      liveness (P1–P4) ✅ *13 tests — **33/33 green overall***
-- [ ] M2c — GRC20 rail (F2, F4, H7)
+      liveness (P1–P4) ✅ *13 tests*
+- [x] M2c — GRC20 rail (F2, F4, F7–F10, H7) ✅ *5 tests — **38/38 green overall***
 - [ ] M3 — Render() dashboard
 - [ ] M4 — testnet deployment + recorded e2e
 - [ ] M5 — README, demo video

@@ -57,6 +57,33 @@ This is an upstream bug, not project code — worth reporting to
 retry `gno mod download` — it resumes, and cached packages are marked under
 `pkg\mod\.markers\`.
 
+## Probing what is deployed on a network
+
+`gno mod download` fetches a package's **source** from a chain over RPC, which
+is also the fastest way to ask "does this exist on testnet?":
+
+```powershell
+gno mod download -remote-overrides "gno.land=https://rpc.latest.testnets.gno.land"
+```
+
+Three outcomes: exit 0 (live), `package ... is not available` (not on that
+chain), or a transient DNS/TLS error worth retrying. Note the mod cache is
+keyed by package path only, **not** by network — whichever RPC answers first
+wins. For a testnet submission, warm the cache from the testnet RPC first.
+
+Findings for this project (2026-12-05):
+
+| Package | testnet | note |
+|---|---|---|
+| `gno.land/r/nt/grc20reg/v0` | ✅ | the GRC20 registry the vault's token rail uses |
+| `gno.land/r/gnoland/wugnot` | ✅ | wrapped GNOT, exposes `Approve`/`Transfer` — the demo token |
+| `gno.land/r/tests/vm/test20` | ❌ | not deployed anywhere; unit tests register their own |
+| `gno.land/r/demo/defi/foo20` | ❌ | not deployed to `latest.testnets` |
+
+The GRC20 registry listing is itself a live page —
+`https://latest.testnets.gno.land/r/nt/grc20reg/v0` lists every registered
+token, which is the authoritative answer to "what can a demo use?".
+
 ## Commands
 
 ```powershell
