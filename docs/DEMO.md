@@ -20,7 +20,8 @@ the voice-over — it reads as rigor, not as a gap.
   - `https://latest.testnets.gno.land/r/nym-deadswitch001/vault`
   - `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1`
 - [ ] Keys present in keybase: `dmsdeploy` (owner, signs the demo txs),
-  `dmsheir` (the non-owner for the rejection shot). Passphrase `pass`.
+  `dmsdemo` (a funded account that is *not* the owner — the rejection shot).
+  Passphrase `pass`.
 - [ ] Balance check: `dmsdeploy` should hold **≥ 50 GNOT** (a vault creation +
   deposit + ping ≈ 35–40 GNOT in fees+storage). If low, top up 50 GNOT from
   `test1` first — same funding hop already approved.
@@ -90,16 +91,25 @@ After each: refresh home → the tally and the new `#2` row appear. End on
 
 ## Scene 4 — The rejection is the proof (2:45–3:10)
 
-Same terminal, a *different* key tries to ping vault #1:
+Same terminal, a *different but funded* key tries to ping vault #1 —
+`dmsdemo` owns nothing there (the owner is `dmsdeploy`):
 
 ```sh
 gnokey maketx call -pkgpath gno.land/r/nym-deadswitch001/vault \
-  -func Ping -args 1 … dmsheir     # dmsheir is an heir, not the owner
+  -func Ping -args 1 -chainid onyx-1 -remote https://rpc.latest.testnets.gno.land \
+  -gas-wanted 10000000 -gas-fee 2000000ugnot -insecure-password-stdin dmsdemo
 ```
 
-Expected on-chain error: `only the owner can ping or cancel` (VM panic with
-file:line). Narrate: *"an heir can't touch the clock, let alone the money —
-and this is enforced by the chain, not by me."*
+Expected on-chain output (verified live 2026-12-05, costs only the flat fee):
+
+```
+Data: only the vault owner
+    0  /gnoroot/tm2/pkg/std/errors.go:… - VM panic: only the vault owner
+panic: only the vault owner
+```
+
+Narrate: *"an account that isn't the owner can't touch the clock, let alone
+the money — enforced by the chain, not by me."*
 
 *Serves: technical quality — a live, unedited rejection.*
 
