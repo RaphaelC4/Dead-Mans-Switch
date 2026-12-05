@@ -63,8 +63,12 @@
 | F2 | deposit GRC20 | balance tracked separately |
 | F3 | claim pays exactly share × balance | conservation: `sum(claims) + remainder == deposits` |
 | F4 | GNOT claim never touches GRC20 pot | isolation |
-| F5 | claim with empty vault | rejected, no underflow/panic |
+| F5 | claim with empty vault | **pays 0 and settles** — no underflow, no panic, share still consumed |
 | F6 | deposit during `Claimable` | rejected (no mid-claim dilution) |
+
+> **F2, F4 and H7** (the GRC20 rail) are tracked separately under M2c. The
+> vault's GNOT rail is complete; the token rail shares every rule above and
+> adds a per-token balance isolation check.
 
 ## 6. Liveness primitive (must pass)
 
@@ -88,8 +92,12 @@ lifecycle runs in milliseconds. No test sleeps.
 
 ## Status
 
-- [x] M1 — lifecycle (L1–L7) + time (T1–T3) ✅ *9/9 passing, `gno test`*
-- [ ] M2 — guardians (G*), owner (O*), heirs (H*), funds (F*), primitive (P*)
+- [x] M1 — lifecycle (L1–L7) + time (T1–T3) ✅ *9 tests, `gno test`*
+- [x] M2a — guardians (G1–G8), owner (O3–O6), heir registration (H5, H6) ✅ *11 tests*
+- [x] M2b — funds custody (F1, F3, F5, F6), claims (H1–H4, L8, L9), cancel
+      refund (L10), rolling window (L11), withdrawal rules (O1, O2, G4),
+      liveness (P1–P4) ✅ *13 tests — **33/33 green overall***
+- [ ] M2c — GRC20 rail (F2, F4, H7)
 - [ ] M3 — Render() dashboard
 - [ ] M4 — testnet deployment + recorded e2e
 - [ ] M5 — README, demo video

@@ -116,6 +116,12 @@ type Vault struct {
 
 	cancelledAt time.Time
 	closedAt    time.Time
+
+	// Money. gnot is this vault's live balance; gnotBase is the balance
+	// snapshotted at the first claim, against which every share is paid.
+	gnot          int64
+	gnotBase      int64
+	claimedShares int64
 }
 
 // --- derived time (the switch itself) ---
@@ -154,9 +160,17 @@ func (v *Vault) Status(now time.Time) State {
 	return StatePing
 }
 
-// AgingLevel is the numeric aging signal (0-3) for the liveness primitive:
-// 0 green, 1 amber, 2 red, 3 claimable.
-func (v *Vault) AgingLevel(now time.Time) int { return int(v.Status(now)) }
+// AgingLevel is the numeric urgency signal for the liveness primitive:
+// 0 green (ping), 1 amber (aging), 2 red (grace), 3 claimable. A terminal
+// vault answers -1 — the switch has fired or been retired, which is a
+// settled fact, not a colour to keep alarming about.
+func (v *Vault) AgingLevel(now time.Time) int {
+	st := v.Status(now)
+	if st.terminal() {
+		return -1
+	}
+	return int(st)
+}
 
 // ClaimExpiry is when the current claim window ends. An expired window with
 // shares still unclaimed re-opens rather than forfeiting, so this rolls
@@ -250,6 +264,7 @@ func Cancel(cur realm, id int) {
 
 	require(v.Status(now) == StatePing, "only a healthy vault can be cancelled")
 	v.cancelledAt = now
+	v.refund(cur)
 }
 
 // --- queries (also the liveness primitive other realms can consume) ---
@@ -284,6 +299,18 @@ func VaultOf(addr address) int {
 		return 0
 	}
 	return raw.(int)
+}
+
+// Urgency is the dashboard-facing signal for one vault: -1 when the id is
+// unknown or the vault is settled, otherwise 0 green, 1 amber, 2 red,
+// 3 claimable. Consuming realms should treat anything but 0-2 as "no live
+// obligation" rather than inferring liveness from it.
+func Urgency(id int) int {
+	raw := vaults.Get(strconv.Itoa(id))
+	if raw == nil {
+		return -1
+	}
+	return raw.(*Vault).AgingLevel(time.Now())
 }
 
 // --- internals ---
