@@ -76,8 +76,17 @@ func TestRenderVaultDetailShowsTheWholePicture(cur realm, t *testing.T) {
 	shows(t, out, "# Vault "+strconv.Itoa(id), "the title")
 	shows(t, out, "## Clock", "the clock section")
 	shows(t, out, "## Timeline", "the timeline section")
-	shows(t, out, "aging begins", "the first tier still ahead of the vault")
-	shows(t, out, "grace begins", "the second tier still ahead")
+	// Pin each row to *its own* deadline. Labels shifted by one stage still
+	// read plausibly on the page, which is exactly how a wrong one shipped to
+	// testnet: aging starts when the ping runs out, grace when aging does,
+	// claimability when grace does.
+	v := mustVault(id)
+	shows(t, out, "- 🟠 **aging begins** "+stamp(v.lastPing.Add(v.checkIn)),
+		"aging starts at the ping deadline")
+	shows(t, out, "- 🔴 **grace begins** "+stamp(v.agingDeadline()),
+		"grace starts at the aging deadline")
+	shows(t, out, "- 💀 **claimable** "+stamp(v.claimableAt()),
+		"claimability starts at the grace deadline")
 	shows(t, out, "## Funds", "the funds section")
 	shows(t, out, "## Guardians", "the guardians section")
 	shows(t, out, "## Heirs", "the heirs section")

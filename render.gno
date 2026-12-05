@@ -313,13 +313,17 @@ func (v *Vault) timeline(now time.Time) []string {
 	case StateCancelled:
 		return []string{"- the vault was cancelled by its owner — no deadlines remain"}
 	}
+	// Each tier starts when the previous one runs out: aging starts at the
+	// ping deadline, grace at the aging deadline, claimability at the grace
+	// deadline. Binding each row to its own accessor matters — the labels
+	// shifted by one stage would still look plausible and be wrong.
 	steps := []struct {
 		at    time.Time
 		label string
 		dot   string
 	}{
-		{v.agingDeadline(), "aging begins", "🟠"},
-		{v.graceDeadline(), "grace begins", "🔴"},
+		{v.pingDeadline(), "aging begins", "🟠"},
+		{v.agingDeadline(), "grace begins", "🔴"},
 		{v.claimableAt(), "claimable", "💀"},
 	}
 	rows := []string{}
