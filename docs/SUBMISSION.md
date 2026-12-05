@@ -59,7 +59,7 @@ runs under an injected clock because real chains age at 1x.
   window that never forfeits, and a publicly visible aging state instead of a
   binary timeout.
 - **Docs & demo (20%):** README, PLAN (scope decisions, including the namespace
-  workaround), THREAT-MODEL (actor × action table), TEST-PLAN (46-case matrix),
+  workaround), THREAT-MODEL (actor × action table), TEST-PLAN (43-case matrix),
   E2E (recorded tx-by-tx run), TOOLCHAIN (reproducible onyx-1 commands),
   DEMO (shot list).
 
@@ -70,16 +70,17 @@ runs under an injected clock because real chains age at 1x.
 - [x] README explains what it does and how to use it
 - [x] Short description written (above)
 - [ ] **Public repository** — repo exists locally with clean history,
-      16 commits, but is not pushed yet; awaiting explicit go-ahead
+      19 commits, but is not pushed yet; awaiting explicit go-ahead
       (per working agreement: no `git remote`, no push, no GitHub repo
       until told)
 - [x] **Demo video** recorded: `docs/media/deadmanswitch-demo.mp4`
       (3:09, 1080p, narrated, 7 scenes, every on-chain claim real)
 - [ ] **Video uploaded** (unlisted OK) — paste the link here and into the
       form; the repo file above is the master copy
-- [ ] Name check: no "Gno" prefix ✓ · no official-connection branding ✓
-- [ ] Final read-through of README as it will appear on GitHub (mermaid
-      diagram renders, all doc links resolve)
+- [x] Name check: no "Gno" prefix ✓ · no official-connection branding ✓
+- [x] Final read-through of README as it will appear on GitHub (2026-12-05:
+      mermaid state diagram valid syntax, all 9 doc links resolve,
+      video + narration + vault #3 linked)
 
 ## One-paragraph pitch (for chat/Discord when sharing)
 

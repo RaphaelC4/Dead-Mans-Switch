@@ -6,12 +6,14 @@
 **Live on testnet (onyx-1):**
 [`gno.land/r/nym-deadswitch001/vault`](https://latest.testnets.gno.land/r/nym-deadswitch001/vault)
 · [demo vault #1](https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1)
+· [vault #3, built on camera](https://latest.testnets.gno.land/r/nym-deadswitch001/vault:3)
 — 43/43 tests green · Gnome Tavern Hackathon 2026
 
+🎬 **[Demo video — 3:09](docs/media/deadmanswitch-demo.mp4)** ·
 [Build plan](docs/PLAN.md) · [Test plan](docs/TEST-PLAN.md) ·
 [Threat model](docs/THREAT-MODEL.md) · [Recorded e2e](docs/E2E.md) ·
-[Demo video](docs/media/deadmanswitch-demo.mp4) (3:09) ·
-[Demo shot list](docs/DEMO.md) · [Toolchain notes](docs/TOOLCHAIN.md)
+[Demo shot list](docs/DEMO.md) · [Narration](docs/NARRATION.md) ·
+[Toolchain notes](docs/TOOLCHAIN.md)
 
 ## What it does
 
