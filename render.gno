@@ -23,7 +23,7 @@ import (
 
 // RealmPath is this realm's package path, used for cross-links from the
 // dashboard and available to consuming realms.
-const RealmPath = "gno.land/r/nym-deadman001/vault"
+const RealmPath = "gno.land/r/nym-deadswitch001/vault"
 
 // Render is the gnoweb entry point.
 func Render(path string) string {

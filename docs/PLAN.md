@@ -116,14 +116,24 @@ Custom static frontend is M5+ only if M1–M4 land on schedule.
 - **Unclaimed shares extend.** A claim window that expires with unclaimed shares
   re-opens (rolls forward) rather than forfeiting — no one loses an inheritance
   to a missed deadline.
-- **Namespace:** `gno.land/r/nym-deadman001/vault`
+- **Namespace:** `gno.land/r/nym-deadswitch001/vault`
 
   onyx-1 only deploys to namespaces the creator is authorized for: their own
   address, or a name they registered through `r/sys/namereg/v0`, whose format is
   fixed at `nym-[a-z]{5,13}<3 digits>`. `gno.land/r/dead-mans-switch/*` would
   need a GovDAO namespace grant, which cannot be relied on inside the deadline,
-  so the realm is registered as `nym-deadman001` (free, one transaction, ours).
+  so the realm is registered as a nym (free, one transaction, ours).
   See `docs/TOOLCHAIN.md` for the error and the rule.
+
+  Two onyx-1 constraints shape the final link. A non-private package is
+  **immutable** (`package already exists` on redeploy), so the deployable copy
+  must contain the final code — and the first attempt
+  (`nym-deadman001`, with a display-only timeline-label bug found afterwards)
+  cannot be overwritten. A nym also cannot be renamed by its owner
+  (`UpdateName` is DAO-only), so the final nym lives on a fresh deployer
+  address: **`nym-deadswitch001`** → `gno.land/r/nym-deadswitch001/vault`,
+  deployed by key `dmsdeploy`. The `nym-deadman001` realm stays live as the
+  artifact of the first attempt.
 - **Defaults:** 90d check-in / 14d grace / 90d claim window, overridable at creation
   within hard bounds. Tests need injectable time (`TimeNow` indirection) so the
   full lifecycle runs in seconds.

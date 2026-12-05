@@ -121,8 +121,21 @@ Only two shapes are deployable by a normal address:
 
 namereg's format is fixed: `nym-` + 5–13 lowercase letters + exactly 3 digits,
 so a product-named namespace such as `dead-mans-switch` needs a GovDAO grant.
-This project registers **`nym-deadman001`** and deploys to
-`gno.land/r/nym-deadman001/vault`.
+This project registers **`nym-deadswitch001`** and deploys to
+`gno.land/r/nym-deadswitch001/vault`.
+
+**A non-private package is immutable.** Redeploying over an existing path fails
+with `package already exists: <path>` — only `private = true` realms are
+updatable, and privacy would stop other realms from importing this one. So the
+*first* deploy must already contain the final code; a fix costs a new path.
+
+**A name cannot be renamed by its owner.** `namereg.Register` refuses a second
+name for one address (`username for this address already registered`), and
+`r/sys/users.UpdateName` is gated to whitelisted controllers (a GovDAO
+proposal). A "fresh nym" therefore means a fresh deployer *address*: create a
+new key, fund it, register the name from it. The final realm is deployed by
+key `dmsdeploy` (`g1ku5vp2fayf2mdz509decnlq09fsphnwl4ka7xa`), which registered
+`nym-deadswitch001` and paid for the package.
 
 **Gas is simulated before broadcast**, and a too-small `-gas-wanted` fails the
 *simulation* with `out of gas ... during operation: simulation` even though the
