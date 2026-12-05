@@ -84,6 +84,17 @@ The GRC20 registry listing is itself a live page —
 `https://latest.testnets.gno.land/r/nt/grc20reg/v0` lists every registered
 token, which is the authoritative answer to "what can a demo use?".
 
+## Gno gotchas hit in this build
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `only the first realm type argument of a crossing function may have name \`cur\`` | `*testing.T` counts as a realm type argument | put `cur realm` first: `func f(cur realm, t *testing.T, ...)` |
+| `gno test` reports `runtime error: invalid memory address or nil pointer dereference` at **0:0** with `0 build errors` | passing an `address` where a `string` is wanted — the Gno front end crashes instead of reporting a type error | convert explicitly: `string(addr)` (there is no `.String()`) |
+| `ufmt.Sprintf("%d.%02d%%", ...)` prints `40.0%` | `ufmt` drops zero-padding flags (`02`) | pad by hand: `if frac < 10 { "%d.0%d%%" }` |
+| an assertion message prints `…%!(NOVERB)` | `uassert` formats its message strings | never let a literal `%` reach a message — assert on `what`, or concatenate `"60" + "0%"` |
+| `uassert.Equal` refuses to compare | it can't compare `time.Duration` | compare `int64(d)` |
+| PowerShell reports the wrong exit code for `gno test` | `2>&1` alone fakes exit 1 | `$out = gno test . 2>&1 \| Out-String; $LASTEXITCODE` |
+
 ## Commands
 
 ```powershell

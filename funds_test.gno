@@ -19,7 +19,7 @@ import (
 )
 
 // pkgAddr is the address this realm's coins live at.
-var pkgAddr = chain.PackageAddress(pkgPath)
+var pkgAddr = chain.PackageAddress(RealmPath)
 
 // bal reports addr's real on-chain ugnot balance, not a derived one.
 func bal(addr address) int64 {

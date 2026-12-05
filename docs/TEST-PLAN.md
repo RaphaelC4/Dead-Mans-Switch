@@ -77,7 +77,7 @@
 | P1 | `CheckLiveness(addr)` while `Ping` | `true` |
 | P2 | `CheckLiveness(addr)` in `Grace` | `false` |
 | P3 | unknown address | `false`, no panic |
-| P4 | aging level query matches state | `Ping`/`Aging`/`Grace`/`Claimable` mapped 0–3 |
+| P4 | aging level query matches state | `Ping`/`Aging`/`Grace`/`Claimable` mapped 0–3; settled or unknown → **−1**, never a reassuring green |
 
 ## 7. Time handling
 
@@ -90,6 +90,15 @@ lifecycle runs in milliseconds. No test sleeps.
 | T2 | clock at deadline+1s | state advances |
 | T3 | periods out of bounds at creation | rejected (min/max clamps) |
 
+## 8. Dashboard (`Render`) — must pass
+
+| # | Test | Expect |
+|---|---|---|
+| D1 | home page with no vaults | title + honest empty state, not a stack trace |
+| D2 | home page with a vault | pluralised count, state dot that changes 🟢→🟠→🔴 as the clock runs, link, balance, human countdown |
+| D3 | vault detail | clock, funds, guardians (quorum + attestation marks), heirs (shares, claimed marks), last words, liveness read-out |
+| D4 | unknown id / non-numeric path | clean "not found" / guide; `Render` writes no state |
+
 ## Status
 
 - [x] M1 — lifecycle (L1–L7) + time (T1–T3) ✅ *9 tests, `gno test`*
@@ -97,7 +106,7 @@ lifecycle runs in milliseconds. No test sleeps.
 - [x] M2b — funds custody (F1, F3, F5, F6), claims (H1–H4, L8, L9), cancel
       refund (L10), rolling window (L11), withdrawal rules (O1, O2, G4),
       liveness (P1–P4) ✅ *13 tests*
-- [x] M2c — GRC20 rail (F2, F4, F7–F10, H7) ✅ *5 tests — **38/38 green overall***
-- [ ] M3 — Render() dashboard
+- [x] M2c — GRC20 rail (F2, F4, F7–F10, H7) ✅ *5 tests*
+- [x] M3 — Render() dashboard (D1–D4) ✅ *4 tests — **42/42 green overall***
 - [ ] M4 — testnet deployment + recorded e2e
 - [ ] M5 — README, demo video

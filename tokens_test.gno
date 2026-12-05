@@ -17,9 +17,6 @@ import (
 	"gno.land/r/nt/grc20reg/v0"
 )
 
-// pkgPath is this realm's on-chain path, also used to register test tokens.
-const pkgPath = "gno.land/r/dead-mans-switch/vault"
-
 var (
 	tokensReady bool
 	tokA, tokB   *grc20.Token
@@ -34,7 +31,7 @@ func registerTokens(cur realm) {
 	if tokensReady {
 		return
 	}
-	testing.SetRealm(testing.NewCodeRealm(pkgPath))
+	testing.SetRealm(testing.NewCodeRealm(RealmPath))
 	tokA, ledA = grc20.NewToken("Vault Token A", "VTA", 4, 0, cur)
 	keyA = grc20reg.Register(cross(cur), tokA, "")
 	tokB, ledB = grc20.NewToken("Vault Token B", "VTB", 4, 0, cur)
