@@ -108,14 +108,22 @@ Custom static frontend is M5+ only if M1–M4 land on schedule.
 
 ## 6. Scope decisions (made Dec 4)
 
-- **Vault holds GNOT + one GRC20.** Both assets per vault; GNOT is the primary rail,
-  one GRC20 (testnet USDG-style token) proves the vault is not GNOT-only.
+- **Vault holds GNOT + any registered GRC20.** GNOT is the primary rail; the
+  token rail is generic — one pot per registered token — and the tests register
+  two of them to prove the rails stay separate.
 - **Guardians in v1.** Quorum attestation is the creativity differentiator —
   guardians shorten the clock, never touch funds.
 - **Unclaimed shares extend.** A claim window that expires with unclaimed shares
   re-opens (rolls forward) rather than forfeiting — no one loses an inheritance
   to a missed deadline.
-- **Namespace:** `gno.land/r/dead-mans-switch/vault`
+- **Namespace:** `gno.land/r/nym-deadman001/vault`
+
+  onyx-1 only deploys to namespaces the creator is authorized for: their own
+  address, or a name they registered through `r/sys/namereg/v0`, whose format is
+  fixed at `nym-[a-z]{5,13}<3 digits>`. `gno.land/r/dead-mans-switch/*` would
+  need a GovDAO namespace grant, which cannot be relied on inside the deadline,
+  so the realm is registered as `nym-deadman001` (free, one transaction, ours).
+  See `docs/TOOLCHAIN.md` for the error and the rule.
 - **Defaults:** 90d check-in / 14d grace / 90d claim window, overridable at creation
   within hard bounds. Tests need injectable time (`TimeNow` indirection) so the
   full lifecycle runs in seconds.

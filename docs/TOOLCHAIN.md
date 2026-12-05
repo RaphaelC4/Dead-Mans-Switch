@@ -95,6 +95,45 @@ token, which is the authoritative answer to "what can a demo use?".
 | `uassert.Equal` refuses to compare | it can't compare `time.Duration` | compare `int64(d)` |
 | PowerShell reports the wrong exit code for `gno test` | `2>&1` alone fakes exit 1 | `$out = gno test . 2>&1 \| Out-String; $LASTEXITCODE` |
 
+## Deploying to onyx-1 (the current testnet)
+
+| Fact | Value |
+|---|---|
+| chain-id | `onyx-1` |
+| RPC | `https://rpc.latest.testnets.gno.land` (the `-remote` flag needs the scheme) |
+| gnoweb | `https://latest.testnets.gno.land/r/<ns>/<pkg>` |
+| balance query | `gnokey query bank/balances/<addr> -remote https://rpc.latest.testnets.gno.land` (address in the *path*, not `-data`) |
+
+**Namespace authorization is enforced.** Deploying `gno.land/r/dead-mans-switch/vault`
+from an unrelated address fails with
+
+```
+g1mpg... is not authorized to deploy packages to namespace `dead-mans-switch`
+```
+
+Only two shapes are deployable by a normal address:
+
+1. **Personal-address** — `gno.land/r/<your bech32 address>/*`, no registration needed.
+2. **Registered name** — `gno.land/r/<name>/*`, where `<name>` is a name *you*
+   registered through `gno.land/r/sys/namereg/v0` (`Register(cur, username)`),
+   free by default. The verifier (`r/sys/names`) resolves the name through
+   `r/sys/users` and requires it to be your **current** name.
+
+namereg's format is fixed: `nym-` + 5–13 lowercase letters + exactly 3 digits,
+so a product-named namespace such as `dead-mans-switch` needs a GovDAO grant.
+This project registers **`nym-deadman001`** and deploys to
+`gno.land/r/nym-deadman001/vault`.
+
+**Gas is simulated before broadcast**, and a too-small `-gas-wanted` fails the
+*simulation* with `out of gas ... during operation: simulation` even though the
+output still prints the events it would have emitted. Size it from the suggested
+value the node prints (call it `gas used + 5%`); a first write to a realm costs
+tens of millions of gas. Storage fee is separate: **100 ugnot per byte**, added
+to `-gas-fee` for the total tx cost.
+
+DNS for `rpc.latest.testnets.gno.land` is intermittently unreachable from this
+machine — every command here is worth a retry loop.
+
 ## Commands
 
 ```powershell
