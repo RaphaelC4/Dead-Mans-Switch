@@ -43,7 +43,7 @@ runs under an injected clock because real chains age at 1x.
 | Deployment link | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault` |
 | Demo vault | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1` |
 | Repository | *(fill after the GitHub push — see checklist)* |
-| Demo video | *(paste after recording — shot list in `DEMO.md`)* |
+| Demo video | `https://youtu.be/27-fGSGdQ_Y` (3:09, uploaded 2026-12-05; English subtitles burned in + attached CC) |
 
 ## How this maps to the judging criteria
 
@@ -70,7 +70,7 @@ runs under an injected clock because real chains age at 1x.
 - [x] README explains what it does and how to use it
 - [x] Short description written (above)
 - [ ] **Public repository** — repo exists locally with clean history,
-      19 commits, but is not pushed yet; awaiting explicit go-ahead
+      but is not pushed yet; awaiting explicit go-ahead
       (per working agreement: no `git remote`, no push, no GitHub repo
       until told)
 - [x] **Demo video** recorded: `docs/media/deadmanswitch-demo.mp4`
@@ -81,8 +81,8 @@ runs under an injected clock because real chains age at 1x.
       narration pauses via silence detection). Attach the SRT on upload
       for toggleable CC — with burned-in text, viewers who enable CC
       can turn it off again instead of seeing it twice.
-- [ ] **Video uploaded** (unlisted OK) — paste the link here and into the
-      form; the repo file above is the master copy
+- [x] **Video uploaded** — `https://youtu.be/27-fGSGdQ_Y`
+      (verified live 2026-12-05; the repo file above is the master copy)
 - [x] Name check: no "Gno" prefix ✓ · no official-connection branding ✓
 - [x] Final read-through of README as it will appear on GitHub (2026-12-05:
       mermaid state diagram valid syntax, all 9 doc links resolve,

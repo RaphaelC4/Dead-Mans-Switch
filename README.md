@@ -9,8 +9,8 @@
 · [vault #3, built on camera](https://latest.testnets.gno.land/r/nym-deadswitch001/vault:3)
 — 43/43 tests green · Gnome Tavern Hackathon 2026
 
-🎬 **[Demo video — 3:09](docs/media/deadmanswitch-demo.mp4)** (English subtitles
-**burned in** — always visible, no player controls needed;
+🎬 **[Demo video — 3:09](https://youtu.be/27-fGSGdQ_Y)** (English subtitles
+**burned in** — always visible, no player controls needed; [source mp4](docs/media/deadmanswitch-demo.mp4) ·
 [captions .srt](docs/media/deadmanswitch-demo.srt) · [.vtt](docs/media/deadmanswitch-demo.vtt)) ·
 [Build plan](docs/PLAN.md) · [Test plan](docs/TEST-PLAN.md) ·
 [Threat model](docs/THREAT-MODEL.md) · [Recorded e2e](docs/E2E.md) ·
