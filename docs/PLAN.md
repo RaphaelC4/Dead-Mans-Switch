@@ -75,23 +75,24 @@ while not `Claimable`.
 
 ```
 hackathon-2026/
-├── gnomod.toml
-├── vault.gno          # state machine: ping / aging / grace / claimable / cancel
-│                      #   + last words, derived deadlines, liveness query
-├── heirs.gno          # beneficiary registry + share math
-├── guardians.gno      # quorum attestation (clock only, never funds)
-├── funds.gno          # GNOT custody, deposits, claims, rolling claim window
-├── tokens.gno         # GRC20 rail — one pot per registered token
-├── render.gno         # Render() → gnoweb dashboard: tally, countdown, timeline
-├── *_test.gno         # 43 tests: every transition + every rejection + the page
-├── docs/
-│   ├── PLAN.md          # this file
-│   ├── TEST-PLAN.md     # every threat-model row mapped to a test
-│   ├── THREAT-MODEL.md  # actor × action allow/deny table
-│   ├── E2E.md           # recorded testnet run, tx by tx
-│   └── TOOLCHAIN.md     # Windows + onyx-1 command reference
-├── frontend/          # optional static UI (only after core is solid)
-└── README.md          # submission README (scored 20%)
+└── dead-mans-switch/
+    ├── gnomod.toml
+    ├── vault.gno          # state machine: ping / aging / grace / claimable / cancel
+    │                      #   + last words, derived deadlines, liveness query
+    ├── heirs.gno          # beneficiary registry + share math
+    ├── guardians.gno      # quorum attestation (clock only, never funds)
+    ├── funds.gno          # GNOT custody, deposits, claims, rolling claim window
+    ├── tokens.gno         # GRC20 rail — one pot per registered token
+    ├── render.gno         # Render() → gnoweb dashboard: tally, countdown, timeline
+    ├── *_test.gno         # 43 tests: every transition + every rejection + the page
+    ├── docs/
+    │   ├── PLAN.md          # this file
+    │   ├── TEST-PLAN.md     # every threat-model row mapped to a test
+    │   ├── THREAT-MODEL.md  # actor × action allow/deny table
+    │   ├── E2E.md           # recorded testnet run, tx by tx
+    │   └── TOOLCHAIN.md     # Windows + onyx-1 command reference
+    ├── frontend/          # optional static UI (only after core is solid)
+    └── README.md          # submission README (scored 20%)
 ```
 
 ## 5. Milestones (14 days: Dec 4 → Dec 18)
