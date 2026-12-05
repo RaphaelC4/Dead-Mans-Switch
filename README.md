@@ -10,7 +10,7 @@
 
 [Build plan](docs/PLAN.md) · [Test plan](docs/TEST-PLAN.md) ·
 [Threat model](docs/THREAT-MODEL.md) · [Recorded e2e](docs/E2E.md) ·
-[Toolchain notes](docs/TOOLCHAIN.md)
+[Demo shot list](docs/DEMO.md) · [Toolchain notes](docs/TOOLCHAIN.md)
 
 ## What it does
 
@@ -30,6 +30,30 @@ makes the promise enforceable by the chain:
 The clock is visible, not buried in timestamps: the dashboard shows every tier
 still ahead with its date and countdown, derived on read from the same state
 machine the tests pin down.
+
+## The four states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Ping
+    Ping --> Aging : check-in missed
+    Aging --> Grace : aging window lapses
+    Grace --> Claimable : grace lapses or guardian quorum
+    Ping --> Ping : owner pings (revive)
+    Aging --> Ping : owner pings (revive)
+    Grace --> Ping : owner pings (revive)
+    Claimable --> Closed : every share claimed
+    Ping --> Cancelled : owner cancels and refunds
+    Closed --> [*]
+    Cancelled --> [*]
+    note right of Claimable
+        unclaimed shares re-open the window
+        never forfeit
+    end note
+```
+
+🟢 **Ping** healthy · 🟠 **Aging** check-in missed, visibly aging ·
+🔴 **Grace** last chance, guardians may attest · 💀 **Claimable** heirs claim.
 
 ## Why it's not just a timeout
 
@@ -52,6 +76,7 @@ machine the tests pin down.
 | `docs/TEST-PLAN.md` | Every claim mapped to a test |
 | `docs/THREAT-MODEL.md` | Who can do what, and why they can't do worse |
 | `docs/E2E.md` | The recorded testnet run, tx by tx |
+| `docs/DEMO.md` | Demo video shot list — every on-camera command verified live |
 | `docs/TOOLCHAIN.md` | Windows + onyx-1 command reference and gotchas |
 
 ## Development
