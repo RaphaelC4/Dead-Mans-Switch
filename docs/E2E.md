@@ -55,6 +55,54 @@ use the local keybase; every RPC call needs a DNS retry (see `TOOLCHAIN.md`).
      ping deadline, grace 2027-03-12, claimable 2027-03-19), funds rail,
      guardian pending, both heirs with shares and `waiting` marks.
 
+## Mainnet (gnoland-1) — 2026-12-15
+
+The same package on Gno.land mainnet, deployed 2026-12-14. GPAS passed
+23:05:22Z; the package approver oracle enables packages in hourly
+**alphabetical batches**, so the realm sat `inert` (gnoweb showed "Not Yet
+Enabled") until its queue position was reached — **enabled 2026-12-15
+02:04:38 UTC**, verified by both `vm/qpkgmeta_json` and the rendered page.
+
+| Fact | Value |
+|---|---|
+| chain-id | `gnoland-1` |
+| RPC | `https://rpc.gno.land:443` |
+| gnoweb | `https://gno.land` |
+| **Canonical realm** | **[`gno.land/r/nym-deadswitch001/vault`](https://gno.land/r/nym-deadswitch001/vault)** |
+| Demo vault | [`…/vault:1`](https://gno.land/r/nym-deadswitch001/vault:1) |
+| Deployer / owner key | `dmsdeploy` — `g1ku5vp2fayf2mdz509decnlq09fsphnwl4ka7xa` |
+| Enable height | 2026-12-15 02:04:38 UTC (oracle batch 3) |
+
+Seed sequence, all signed by `dmsdeploy` (balance 38.04 → 2.63 GNOT; the
+8 GNOT deposit sits in the vault, not spent):
+
+| # | Call | Height | Result |
+|---|---|---|---|
+| 1 | `CreateDefaultVault` | 2293492 | vault id **1**, storage 7,345 B |
+| 2 | `AddHeir` `1, g1d8u8jz…646xnh, 6000` | 2293499 | 60.00% |
+| 3 | `AddHeir` `1, g16pyx20…6vxww, 4000` | 2293500 | 40.00% |
+| 4 | `AddGuardian` `1, g1stawe4…63f4` | 2293501 | quorum 1 of 1 |
+| 5 | `Deposit` `1` + `8000000ugnot` | 2293529 | balance 8000000 |
+| 6 | `Ping` `1` | 2293503 | next ping 2027-03-15 |
+
+Honest artifact: the first `Deposit` attempt (20 GNOT, testnet-style
+`-gas-wanted 100000000 -gas-fee 5000000ugnot`) was rejected with
+`insufficient coins` — flat fees had already consumed ~26 GNOT, leaving
+11.63 GNOT. Retried at 8 GNOT with tighter gas (`-gas-wanted 10000000
+-gas-fee 1000000ugnot`) and succeeded. Fee lesson: each call costs ~5.2 GNOT
+at testnet-style params on mainnet; the deposit's tighter params cost ~1.1.
+
+Verified after seeding, fetched as text, not assumed:
+
+- `vm/qeval`: `VaultStatus(1)` → `0 (StatePing)`, `GnotBalance(1)` →
+  `8000000`, `CheckLiveness(dmsdeploy)` → `true`
+- Home: `1 vault — 🟢 1 ping · 🟠 0 aging · 🔴 0 grace · 💀 0 claimable`,
+  row `#1 · ping · next ping due in 89d 23h · 8000000 ugnot`
+- Detail: clock (created/last ping 2026-12-15 02:08 UTC, next deadline
+  2027-03-15), timeline rows bound to their deadlines (aging 2027-03-15,
+  grace 2027-03-22, claimable 2027-03-29), funds 8 GNOT, guardian pending,
+  both heirs with shares and `waiting` marks
+
 ## The first attempt (artifact)
 
 `gno.land/r/nym-deadman001/vault` — deployed at height 1632024 and seeded the

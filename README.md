@@ -3,7 +3,11 @@
 > An inheritance vault on Gno.land. Keep checking in, and your money stays yours.
 > Stop checking in, and it goes to the people you named — not to the void.
 
-**Live on testnet (onyx-1):**
+**Live on mainnet (gnoland-1):**
+[`gno.land/r/nym-deadswitch001/vault`](https://gno.land/r/nym-deadswitch001/vault)
+· [demo vault #1 — 8 GNOT, ping until 2027-03-15](https://gno.land/r/nym-deadswitch001/vault:1)
+
+**Testnet (onyx-1):**
 [`gno.land/r/nym-deadswitch001/vault`](https://latest.testnets.gno.land/r/nym-deadswitch001/vault)
 · [demo vault #1](https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1)
 · [vault #3, built on camera](https://latest.testnets.gno.land/r/nym-deadswitch001/vault:3)

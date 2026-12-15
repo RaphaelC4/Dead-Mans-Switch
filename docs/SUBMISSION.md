@@ -70,9 +70,12 @@ says that out loud instead of faking a state.
 
 | Field | Value |
 |---|---|
-| Deployment link | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault` |
-| Demo vault | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1` |
-| Repository | `https://github.com/RaphaelC4/Dead-Mans-Switch` (public, 25 commits) |
+| **Mainnet deployment link** | `https://gno.land/r/nym-deadswitch001/vault` |
+| **Mainnet realm path** | `gno.land/r/nym-deadswitch001/vault` |
+| Mainnet demo vault | `https://gno.land/r/nym-deadswitch001/vault:1` (8 GNOT, ping until 2027-03-15) |
+| Testnet deployment link | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault` |
+| Testnet demo vault | `https://latest.testnets.gno.land/r/nym-deadswitch001/vault:1` |
+| Repository | `https://github.com/RaphaelC4/Dead-Mans-Switch` (public) |
 | Demo video | `https://youtu.be/27-fGSGdQ_Y` (3:09, uploaded 2026-12-05; English subtitles burned in + attached CC) |
 
 ## How this maps to the judging criteria
@@ -95,6 +98,9 @@ says that out loud instead of faking a state.
 
 ## Checklist before clicking Submit
 
+- [x] **Live on Gno.land mainnet (gnoland-1)** — `gno.land/r/nym-deadswitch001/vault`
+      enabled 2026-12-15 02:04 UTC after passing GPAS; demo vault #1 seeded
+      and verified (state `ping`, 8 GNOT, liveness `true`)
 - [x] Live on Gno.land testnet (onyx-1), deployment link works
 - [x] Genuine Gno component (realm, 6 source files + 6 test files)
 - [x] README explains what it does and how to use it
@@ -125,6 +131,6 @@ must be kept alive. Ping every 90 days or it visibly ages through four tiers
 until your heirs can claim; guardians can only shorten the clock, never touch
 a coin, and unclaimed shares re-open the window instead of forfeiting. Ships
 with a liveness primitive other realms can import, 43 green tests, and an
-on-chain dashboard that shows every deadline ahead of you. Live on Onyx:
-https://latest.testnets.gno.land/r/nym-deadswitch001/vault
+on-chain dashboard that shows every deadline ahead of you. Live on mainnet:
+https://gno.land/r/nym-deadswitch001/vault
 ```
